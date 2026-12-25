@@ -1,0 +1,4 @@
+/* Hide the entire homepage ad column before its banners and placeholders render. */
+#pc .maincontent > #leftside {
+  display: none !important;
+}

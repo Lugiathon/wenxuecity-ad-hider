@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Wenxuecity Ad Hider
 // @namespace    https://www.wenxuecity.com/
-// @version      1.2.0
+// @version      1.2.1
 // @description  Hide Wenxuecity popup, floating, sidebar, and article advertisements.
 // @match        *://wenxuecity.com/*
 // @match        *://*.wenxuecity.com/*
@@ -55,11 +55,16 @@
     }
   `;
 
-  const style = document.createElement('style');
-  style.id = 'wenxuecity-no-ads-style';
-  style.textContent = css;
-  (document.head || document.documentElement).appendChild(style);
-  document.documentElement.dataset.wxcNoAds = '1.2.0';
+  function applyStyles() {
+    const style = document.createElement('style');
+    style.id = 'wenxuecity-no-ads-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+    document.documentElement.dataset.wxcNoAds = '1.2.1';
+  }
+
+  if (document.documentElement) applyStyles();
+  else document.addEventListener('DOMContentLoaded', applyStyles, { once: true });
 
   const adHost = /(?:^|\.)(?:adncdn\.net|adserver\.wenxuecity\.com|ads\.wenxuecity\.com|doubleclick\.net|googlesyndication\.com|googleadservices\.com|taboola\.com|outbrain\.com|vdo\.ai|srvb1\.com)$/i;
   const adName = /(?:^|[\s_-])(ad|ads|advert|advertisement|popup|popunder|vdo)(?:$|[\s_-])/i;
